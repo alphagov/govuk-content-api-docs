@@ -294,31 +294,15 @@ data-module="govuk-service-navigation"
         <ul>
           <li>
             <a href="./retrieve-and-display.html#1-retrieve-a-piece-of-content-from-the-api"><span>1. Retrieve a piece of content from the API</span></a>
-            <ul>
-              <li>
-              </li>
-            </ul>
           </li>
           <li>
             <a href="./retrieve-and-display.html#2-extract-the-content-body"><span>2. Extract the content body</span></a>
-            <ul>
-              <li>
-              </li>
-            </ul>
           </li>
           <li>
             <a href="./retrieve-and-display.html#3-cache-the-html"><span>3. Cache the HTML</span></a>
-            <ul>
-              <li>
-              </li>
-            </ul>
           </li>
           <li>
             <a href="./retrieve-and-display.html#4-add-the-html-to-your-application"><span>4. Add the HTML to your application</span></a>
-            <ul>
-              <li>
-              </li>
-            </ul>
           </li>
         </ul>
       </li>
@@ -446,7 +430,6 @@ understanding of <a href="how-it-works.html">How the GOV.UK Content API works</a
     </li>
   </ul>
   <div class="govuk-tabs__panel" id="ruby-retrieve">
-    <h5 class="govuk-heading-l">Ruby on Rails</h5>
 <div class="highlight"><pre class="highlight ruby"><code><span class="nb">require</span> <span class="s2">"rest-client"</span>
 
 <span class="n">api_response</span> <span class="o">=</span> <span class="no">RestClient</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
@@ -455,7 +438,6 @@ understanding of <a href="how-it-works.html">How the GOV.UK Content API works</a
 <span class="n">content_data</span> <span class="o">=</span> <span class="no">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="n">api_response</span><span class="p">.</span><span class="nf">body</span><span class="p">)</span>
 </code></pre></div>  </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-retrieve">
-    <h5 class="govuk-heading-l">Python</h5>
 <div class="highlight"><pre class="highlight python"><code><span class="kn">import</span> <span class="n">requests</span>
 
 <span class="n">api_response</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
@@ -464,7 +446,6 @@ understanding of <a href="how-it-works.html">How the GOV.UK Content API works</a
 <span class="n">content_data</span> <span class="o">=</span> <span class="n">api_response</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
 </code></pre></div>  </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-retrieve">
-    <h5 class="govuk-heading-l">Node.js</h5>
 <div class="highlight"><pre class="highlight javascript"><code><span class="kd">const</span> <span class="nx">apiResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">fetch</span><span class="p">(</span>
   <span class="dl">"</span><span class="s2">https://www.gov.uk/api/content/tax-help</span><span class="dl">"</span>
 <span class="p">);</span>
@@ -498,7 +479,6 @@ HTML.</p>
     </li>
   </ul>
   <div class="govuk-tabs__panel" id="ruby-extract">
-    <h5 class="govuk-heading-l">Ruby on Rails</h5>
 <div class="highlight"><pre class="highlight ruby"><code><span class="nb">require</span> <span class="s2">"rest-client"</span>
 
 <span class="n">api_response</span> <span class="o">=</span> <span class="no">RestClient</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
@@ -508,7 +488,6 @@ HTML.</p>
 <span class="n">tax_help</span> <span class="o">=</span> <span class="n">content_data</span><span class="p">.</span><span class="nf">dig</span><span class="p">(</span><span class="s2">"details"</span><span class="p">,</span> <span class="s2">"body"</span><span class="p">)</span>
 </code></pre></div>  </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-extract">
-    <h5 class="govuk-heading-l">Python</h5>
 <div class="highlight"><pre class="highlight python"><code><span class="kn">import</span> <span class="n">requests</span>
 
 <span class="n">api_response</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
@@ -518,7 +497,6 @@ HTML.</p>
 <span class="n">tax_help</span> <span class="o">=</span> <span class="n">content_data</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">details</span><span class="sh">"</span><span class="p">,</span> <span class="p">{}).</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">body</span><span class="sh">"</span><span class="p">,</span> <span class="sh">""</span><span class="p">)</span>
 </code></pre></div>  </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-extract">
-    <h5 class="govuk-heading-l">Node.js</h5>
 <div class="highlight"><pre class="highlight javascript"><code><span class="kd">const</span> <span class="nx">apiResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">fetch</span><span class="p">(</span>
   <span class="dl">"</span><span class="s2">https://www.gov.uk/api/content/tax-help</span><span class="dl">"</span>
 <span class="p">);</span>
@@ -557,7 +535,6 @@ time.</p>
     </li>
   </ul>
   <div class="govuk-tabs__panel" id="ruby-cache">
-    <h5 class="govuk-heading-l">Ruby on Rails</h5>
 <div class="highlight"><pre class="highlight ruby"><code><span class="nb">require</span> <span class="s2">"rest-client"</span>
 
 <span class="n">tax_help</span> <span class="o">=</span> <span class="no">Rails</span><span class="p">.</span><span class="nf">cache</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s2">"govuk/tax-help"</span><span class="p">,</span> <span class="ss">expires_in: </span><span class="mi">1</span><span class="p">.</span><span class="nf">hour</span><span class="p">)</span> <span class="k">do</span>
@@ -569,7 +546,6 @@ time.</p>
 <span class="k">end</span>
 </code></pre></div>  </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-cache">
-    <h5 class="govuk-heading-l">Python</h5>
 <div class="highlight"><pre class="highlight python"><code><span class="kn">import</span> <span class="n">time</span><span class="p">,</span> <span class="n">requests</span>
 
 <span class="n">_cache</span> <span class="o">=</span> <span class="p">{</span><span class="sh">"</span><span class="s">data</span><span class="sh">"</span><span class="p">:</span> <span class="bp">None</span><span class="p">,</span> <span class="sh">"</span><span class="s">expires</span><span class="sh">"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
@@ -588,7 +564,6 @@ time.</p>
     <span class="k">return</span> <span class="n">_cache</span><span class="p">[</span><span class="sh">"</span><span class="s">data</span><span class="sh">"</span><span class="p">]</span>
 </code></pre></div>  </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-cache">
-    <h5 class="govuk-heading-l">Node.js</h5>
 <div class="highlight"><pre class="highlight javascript"><code><span class="kd">let</span> <span class="nx">cache</span> <span class="o">=</span> <span class="p">{</span> <span class="na">body</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span> <span class="na">expires</span><span class="p">:</span> <span class="mi">0</span> <span class="p">};</span>
 
 <span class="k">async</span> <span class="kd">function</span> <span class="nf">getTaxHelp</span><span class="p">()</span> <span class="p">{</span>
@@ -633,7 +608,6 @@ but this is omitted in the example.</p>
     </li>
   </ul>
   <div class="govuk-tabs__panel" id="ruby-display">
-    <h5 class="govuk-heading-l">Ruby on Rails</h5>
 <div class="highlight"><pre class="highlight ruby"><code><span class="nb">require</span> <span class="s2">"rest-client"</span>
 
 <span class="n">tax_help</span> <span class="o">=</span> <span class="no">Rails</span><span class="p">.</span><span class="nf">cache</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s2">"govuk/tax-help"</span><span class="p">,</span> <span class="ss">expires_in: </span><span class="mi">1</span><span class="p">.</span><span class="nf">hour</span><span class="p">)</span> <span class="k">do</span>
@@ -647,7 +621,6 @@ but this is omitted in the example.</p>
 <span class="n">html</span> <span class="o">=</span> <span class="s2">"&lt;h1&gt;GOV.UK Tax Help&lt;/h1&gt;&lt;div&gt;</span><span class="si">#{</span><span class="n">tax_help</span><span class="si">}</span><span class="s2">&lt;/div&gt;"</span>
 </code></pre></div>  </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-display">
-    <h5 class="govuk-heading-l">Python</h5>
 <div class="highlight"><pre class="highlight python"><code><span class="kn">import</span> <span class="n">time</span><span class="p">,</span> <span class="n">requests</span>
 
 <span class="n">_cache</span> <span class="o">=</span> <span class="p">{</span><span class="sh">"</span><span class="s">data</span><span class="sh">"</span><span class="p">:</span> <span class="bp">None</span><span class="p">,</span> <span class="sh">"</span><span class="s">expires</span><span class="sh">"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
@@ -669,7 +642,6 @@ but this is omitted in the example.</p>
 <span class="n">html</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"</span><span class="s">&lt;h1&gt;GOV.UK Tax Help&lt;/h1&gt;&lt;div&gt;</span><span class="si">{</span><span class="n">tax_help</span><span class="si">}</span><span class="s">&lt;/div&gt;</span><span class="sh">"</span>
 </code></pre></div>  </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-display">
-    <h5 class="govuk-heading-l">Node.js</h5>
 <div class="highlight"><pre class="highlight javascript"><code><span class="kd">let</span> <span class="nx">cache</span> <span class="o">=</span> <span class="p">{</span> <span class="na">body</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span> <span class="na">expires</span><span class="p">:</span> <span class="mi">0</span> <span class="p">};</span>
 
 <span class="k">async</span> <span class="kd">function</span> <span class="nf">getTaxHelp</span><span class="p">()</span> <span class="p">{</span>
