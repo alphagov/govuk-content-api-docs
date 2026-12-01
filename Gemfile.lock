@@ -14,7 +14,7 @@ GEM
       securerandom (>= 0.3)
       tzinfo (~> 2.0, >= 2.0.5)
       uri (>= 0.13.1)
-    addressable (2.9.2)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     ast (2.4.3)
     autoprefixer-rails (10.6.1.0)
@@ -27,7 +27,7 @@ GEM
       coffee-script-source
       execjs
     coffee-script-source (1.12.2)
-    commonmarker (2.10.1)
+    commonmarker (3.0.0)
       rb_sys (~> 0.9)
     compass (1.0.3)
       chunky_png (~> 1.2)
@@ -60,7 +60,7 @@ GEM
     google-protobuf (4.36.2)
       bigdecimal
       rake (~> 13.3)
-    govuk_tech_docs (6.6.0.1)
+    govuk_tech_docs (6.6.0.3)
       autoprefixer-rails
       chronic
       concurrent-ruby
@@ -91,7 +91,7 @@ GEM
     http_parser.rb (0.8.1)
     i18n (1.14.8)
       concurrent-ruby (~> 1.0)
-    json (3.1.0)
+    json (3.2.0)
     kramdown (2.6.1)
       rexml (>= 3.4.4)
     language_server-protocol (3.17.0.6)
@@ -179,7 +179,7 @@ GEM
       racc
     parslet (2.0.0)
     prism (1.9.0)
-    public_suffix (7.0.5)
+    public_suffix (7.1.0)
     racc (1.8.1)
     rack (3.2.9)
     rack-livereload (0.3.17)
@@ -252,10 +252,10 @@ GEM
       logger
       rack (>= 2.2.4, < 4)
     temple (0.10.7)
-    terser (1.2.8)
+    terser (1.2.9)
       execjs (>= 0.3.0, < 3)
     thor (1.5.0)
-    tilt (2.9.0)
+    tilt (2.10.0)
     toml (0.3.0)
       parslet (>= 1.8.0, < 3.0.0)
     tzinfo (2.0.6)
