@@ -3,7 +3,7 @@ name: Remove preview
 run-name: Remove preview for PR ${{ github.event.pull_request.number }}
 
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
 
 jobs:
