@@ -1,0 +1,51 @@
+name: Remove previews of closed PRs
+
+on:
+  pull_request:
+    types: [closed]
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  remove-closed-pr-previews:
+    name: Remove previews of closed PRs
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       !startsWith(github.event.pull_request.head.ref, 'dependabot/'))
+    concurrency:
+      group: gh-pages
+      queue: max
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+      - name: Remove previews for closed pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          for preview in previews/pr-*; do
+            number=${preview#previews/pr-}
+            state=$(gh pr view "$number" \
+              --repo "$GITHUB_REPOSITORY" \
+              --json state \
+              --jq .state)
+            if [ "$state" != "OPEN" ]; then
+              git rm -r --quiet "$preview"
+            fi
+          done
+      - name: Push removals
+        run: |
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --message "Remove previews for closed pull requests"
+          git push

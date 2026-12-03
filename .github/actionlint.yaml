@@ -2,6 +2,6 @@ paths:
   .github/workflows/deploy.yml:
     ignore:
       - 'unexpected key "queue" for "concurrency" section'
-  .github/workflows/remove-preview.yml:
+  .github/workflows/remove-previews.yml:
     ignore:
       - 'unexpected key "queue" for "concurrency" section'
