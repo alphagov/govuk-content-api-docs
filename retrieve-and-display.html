@@ -35,14 +35,14 @@
       <link rel="apple-touch-icon" href="assets/govuk/assets/images/govuk-icon-180.png">
       <link rel="manifest" href="/assets/govuk/assets/manifest.json">
 
-      <meta name="description" content="Learn how to retrieve and embed a piece of GOV.UK content in your HTML, and how to recognise non-canonical and withdrawn content." />
+      <meta name="description" content="Learn how to retrieve a piece of GOV.UK content and embed it in your HTML." />
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:domain" content="content-api.publishing.service.gov.uk" />
       <meta name="twitter:image" content="https://content-api.publishing.service.gov.uk/assets/govuk/assets/images/govuk-opengraph-image.png" />
       <meta name="twitter:title" content="Retrieve and display GOV.UK content - Content API Technical documentation" />
       <meta name="twitter:url" content="https://content-api.publishing.service.gov.uk/retrieve-and-display.html" />
 
-      <meta property="og:description" content="Learn how to retrieve and embed a piece of GOV.UK content in your HTML, and how to recognise non-canonical and withdrawn content." />
+      <meta property="og:description" content="Learn how to retrieve a piece of GOV.UK content and embed it in your HTML." />
       <meta property="og:image" content="https://content-api.publishing.service.gov.uk/assets/govuk/assets/images/govuk-opengraph-image.png" />
       <meta property="og:site_name" content="Content API Technical documentation" />
       <meta property="og:title" content="Retrieve and display GOV.UK content" />
@@ -265,7 +265,7 @@ data-module="govuk-service-navigation"
     <a href="./get-started.html"><span>Get started</span></a>
     <ul>
       <li>
-        <a href="./get-started.html#before-you-start"><span>Before you start</span></a>
+        <a href="./get-started.html#get-started-before-you-start"><span>Before you start</span></a>
       </li>
       <li>
         <a href="./get-started.html#authentication"><span>Authentication</span></a>
@@ -277,7 +277,7 @@ data-module="govuk-service-navigation"
         <a href="./get-started.html#make-your-first-api-request"><span>Make your first API request</span></a>
       </li>
       <li>
-        <a href="./get-started.html#next-steps"><span>Next steps</span></a>
+        <a href="./get-started.html#get-started-next-steps"><span>Next steps</span></a>
       </li>
     </ul>
   </li>
@@ -322,6 +322,31 @@ data-module="govuk-service-navigation"
   </li>
   <li>
     <a href="./retrieve-and-display.html"><span>Retrieve and display GOV.UK content</span></a>
+    <ul>
+      <li>
+        <a href="./retrieve-and-display.html#before-you-start"><span>Before you start</span></a>
+      </li>
+      <li>
+        <a href="./retrieve-and-display.html#retrieve-and-display-a-piece-of-content"><span>Retrieve and display a piece of content</span></a>
+        <ul>
+          <li>
+            <a href="./retrieve-and-display.html#1-retrieve-a-piece-of-content-from-the-api"><span>1. Retrieve a piece of content from the API</span></a>
+          </li>
+          <li>
+            <a href="./retrieve-and-display.html#2-extract-the-content-body"><span>2. Extract the content body</span></a>
+          </li>
+          <li>
+            <a href="./retrieve-and-display.html#3-cache-the-html"><span>3. Cache the HTML</span></a>
+          </li>
+          <li>
+            <a href="./retrieve-and-display.html#4-add-the-html-to-your-application"><span>4. Add the HTML to your application</span></a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="./retrieve-and-display.html#next-steps"><span>Next steps</span></a>
+      </li>
+    </ul>
   </li>
   <li>
     <a href="./reference.html"><span>GOV.UK Content API v1.0.0</span></a>
@@ -374,12 +399,17 @@ data-module="govuk-service-navigation"
         <a href="./security-compliance.html#security-patches"><span>Security patches</span></a>
       </li>
       <li>
-        <a href="./security-compliance.html#report-vulnerabilities"><span>Report vulnerabilities</span></a>
+        <a href="./security-compliance.html#report-a-vulnerability"><span>Report a vulnerability</span></a>
       </li>
     </ul>
   </li>
   <li>
     <a href="./support.html"><span>Support</span></a>
+    <ul>
+      <li>
+        <a href="./support.html#versioning"><span>Versioning</span></a>
+      </li>
+    </ul>
   </li>
 </ul>
 
@@ -391,35 +421,304 @@ data-module="govuk-service-navigation"
         <div class="app-pane__content toc-open-disabled" aria-label="Content">
           <main id="content" class="technical-documentation" data-module="anchored-headings">
             <h1 id="retrieve-and-display-gov-uk-content">Retrieve and display GOV.UK content</h1>
-<p>The example below illustrates utilising <a href="http://rubyonrails.org/">Ruby on Rails</a>
-with <a href="https://github.com/rest-client/rest-client">Rest Client</a> to make use of
-GOV.UK in your application.</p>
+<p>This guide takes you through a complete example of retrieving a piece of content
+from GOV.UK and adding it to your application or service. You&rsquo;ll also apply
+some general best practices in the use of APIs.</p>
+<p>You can use this guide if you are a developer working with Ruby, Python or
+Node.js.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Make sure you have:</p>
 
-<!-- markdownlint-disable MD013 -->
-<div class="highlight"><pre class="highlight ruby" tabindex="0"><code><span class="nb">require</span> <span class="s2">"rest-client"</span>
+<ul>
+<li>a code editor or IDE</li>
+<li>a local development environment for your chosen programming language</li>
+<li>an HTTP client library capable of making GET requests and parsing JSON
+(for example, the <a href="https://github.com/rest-client/rest-client">REST Client</a> for <a href="http://rubyonrails.org/">Ruby on Rails</a>)</li>
+<li>a command line where you can run your code</li>
+</ul>
+<p>You must also complete the <a href="get-started.html">Get started</a> guide, and have an
+understanding of <a href="how-it-works.html">How the GOV.UK Content API works</a> before you start.</p>
+<h2 id="retrieve-and-display-a-piece-of-content">Retrieve and display a piece of content</h2>
+<p>In this section, you will learn how to:</p>
+
+<ul>
+<li>retrieve a piece of content using the GOV.UK Content API</li>
+<li>extract the content body from the API response</li>
+<li>cache the HTML from the content body</li>
+<li>add the HTML to your application</li>
+</ul>
+<h3 id="1-retrieve-a-piece-of-content-from-the-api">1. Retrieve a piece of content from the API</h3>
+<p>Use the GOV.UK Content API to make a GET request to the API URL for
+<a href="https://www.gov.uk/tax-help">Get help with tax</a>. Parse the API response as JSON and store the result.</p>
+
+<!-- markdownlint-disable MD034 MD037 -->
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+      <a class="govuk-tabs__tab" href="#ruby-retrieve">
+        Ruby on Rails
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a class="govuk-tabs__tab" href="#python-retrieve">
+        Python
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a class="govuk-tabs__tab" href="#node-retrieve">
+        Node.js
+      </a>
+    </li>
+  </ul>
+  <div class="govuk-tabs__panel" id="ruby-retrieve">
+<div class="highlight"><pre class="highlight ruby"><code><span class="nb">require</span> <span class="s2">"rest-client"</span>
+
+<span class="n">api_response</span> <span class="o">=</span> <span class="no">RestClient</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
+  <span class="s2">"https://www.gov.uk/api/content/tax-help"</span>
+<span class="p">)</span>
+<span class="n">content_data</span> <span class="o">=</span> <span class="no">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="n">api_response</span><span class="p">.</span><span class="nf">body</span><span class="p">)</span>
+</code></pre></div>  </div>
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-retrieve">
+<div class="highlight"><pre class="highlight python"><code><span class="kn">import</span> <span class="n">requests</span>
+
+<span class="n">api_response</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
+  <span class="sh">"</span><span class="s">https://www.gov.uk/api/content/tax-help</span><span class="sh">"</span>
+<span class="p">)</span>
+<span class="n">content_data</span> <span class="o">=</span> <span class="n">api_response</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
+</code></pre></div>  </div>
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-retrieve">
+<div class="highlight"><pre class="highlight javascript"><code><span class="kd">const</span> <span class="nx">apiResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">fetch</span><span class="p">(</span>
+  <span class="dl">"</span><span class="s2">https://www.gov.uk/api/content/tax-help</span><span class="dl">"</span>
+<span class="p">);</span>
+<span class="kd">const</span> <span class="nx">contentData</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">apiResponse</span><span class="p">.</span><span class="nf">json</span><span class="p">();</span>
+</code></pre></div>  </div>
+</div>
+
+<!-- markdownlint-enable MD034 MD037 -->
+<h3 id="2-extract-the-content-body">2. Extract the content body</h3>
+<p>Next, access the <code>body</code> field in the <code>details</code> object, then store the resulting
+HTML.</p>
+
+<!-- markdownlint-disable MD034 MD037 -->
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+      <a class="govuk-tabs__tab" href="#ruby-extract">
+        Ruby on Rails
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a class="govuk-tabs__tab" href="#python-extract">
+        Python
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a class="govuk-tabs__tab" href="#node-extract">
+        Node.js
+      </a>
+    </li>
+  </ul>
+  <div class="govuk-tabs__panel" id="ruby-extract">
+<div class="highlight"><pre class="highlight ruby"><code><span class="nb">require</span> <span class="s2">"rest-client"</span>
+
+<span class="n">api_response</span> <span class="o">=</span> <span class="no">RestClient</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
+  <span class="s2">"https://www.gov.uk/api/content/tax-help"</span>
+<span class="p">)</span>
+<span class="n">content_data</span> <span class="o">=</span> <span class="no">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="n">api_response</span><span class="p">.</span><span class="nf">body</span><span class="p">)</span>
+<span class="n">tax_help</span> <span class="o">=</span> <span class="n">content_data</span><span class="p">.</span><span class="nf">dig</span><span class="p">(</span><span class="s2">"details"</span><span class="p">,</span> <span class="s2">"body"</span><span class="p">)</span>
+</code></pre></div>  </div>
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-extract">
+<div class="highlight"><pre class="highlight python"><code><span class="kn">import</span> <span class="n">requests</span>
+
+<span class="n">api_response</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
+  <span class="sh">"</span><span class="s">https://www.gov.uk/api/content/tax-help</span><span class="sh">"</span>
+<span class="p">)</span>
+<span class="n">content_data</span> <span class="o">=</span> <span class="n">api_response</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
+<span class="n">tax_help</span> <span class="o">=</span> <span class="n">content_data</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">details</span><span class="sh">"</span><span class="p">,</span> <span class="p">{}).</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">body</span><span class="sh">"</span><span class="p">,</span> <span class="sh">""</span><span class="p">)</span>
+</code></pre></div>  </div>
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-extract">
+<div class="highlight"><pre class="highlight javascript"><code><span class="kd">const</span> <span class="nx">apiResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">fetch</span><span class="p">(</span>
+  <span class="dl">"</span><span class="s2">https://www.gov.uk/api/content/tax-help</span><span class="dl">"</span>
+<span class="p">);</span>
+<span class="kd">const</span> <span class="nx">contentData</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">apiResponse</span><span class="p">.</span><span class="nf">json</span><span class="p">();</span>
+<span class="kd">const</span> <span class="nx">taxHelp</span> <span class="o">=</span> <span class="nx">contentData</span><span class="p">.</span><span class="nx">details</span><span class="p">?.</span><span class="nx">body</span> <span class="o">||</span> <span class="dl">""</span><span class="p">;</span>
+</code></pre></div>  </div>
+</div>
+
+<!-- markdownlint-enable MD034 MD037 -->
+<h3 id="3-cache-the-html">3. Cache the HTML</h3>
+<p>Wrap the retrieval and extraction of the HTML in a cache layer, so that you can
+access the content again without needing to retrieve it using the API.</p>
+<p>Caching reduces the number of requests to the API, and can help you stay within
+the <a href="reference.html#rate-limiting">rate limit</a>.</p>
+<p>Each of the following code snippets uses a simple in-memory cache and a 1 hour expiry
+time.</p>
+
+<!-- markdownlint-disable MD034 MD037 -->
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+      <a class="govuk-tabs__tab" href="#ruby-cache">
+        Ruby on Rails
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a class="govuk-tabs__tab" href="#python-cache">
+        Python
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a class="govuk-tabs__tab" href="#node-cache">
+        Node.js
+      </a>
+    </li>
+  </ul>
+  <div class="govuk-tabs__panel" id="ruby-cache">
+<div class="highlight"><pre class="highlight ruby"><code><span class="nb">require</span> <span class="s2">"rest-client"</span>
 
 <span class="n">tax_help</span> <span class="o">=</span> <span class="no">Rails</span><span class="p">.</span><span class="nf">cache</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s2">"govuk/tax-help"</span><span class="p">,</span> <span class="ss">expires_in: </span><span class="mi">1</span><span class="p">.</span><span class="nf">hour</span><span class="p">)</span> <span class="k">do</span>
-  <span class="n">response</span> <span class="o">=</span> <span class="no">RestClient</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">"https://www.gov.uk/api/content/tax-help"</span><span class="p">,</span> <span class="p">{</span> <span class="ss">content_type: </span><span class="s2">"json"</span> <span class="p">})</span>
-  <span class="no">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="nf">body</span><span class="p">).</span><span class="nf">dig</span><span class="p">(</span><span class="s2">"details"</span><span class="p">,</span> <span class="s2">"body"</span><span class="p">)</span>
+  <span class="n">api_response</span> <span class="o">=</span> <span class="no">RestClient</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
+  <span class="s2">"https://www.gov.uk/api/content/tax-help"</span>
+  <span class="p">)</span>
+  <span class="n">content_data</span> <span class="o">=</span> <span class="no">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="n">api_response</span><span class="p">.</span><span class="nf">body</span><span class="p">)</span>
+  <span class="n">content_data</span><span class="p">.</span><span class="nf">dig</span><span class="p">(</span><span class="s2">"details"</span><span class="p">,</span> <span class="s2">"body"</span><span class="p">)</span>
+<span class="k">end</span>
+</code></pre></div>  </div>
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-cache">
+<div class="highlight"><pre class="highlight python"><code><span class="kn">import</span> <span class="n">time</span><span class="p">,</span> <span class="n">requests</span>
+
+<span class="n">_cache</span> <span class="o">=</span> <span class="p">{</span><span class="sh">"</span><span class="s">data</span><span class="sh">"</span><span class="p">:</span> <span class="bp">None</span><span class="p">,</span> <span class="sh">"</span><span class="s">expires</span><span class="sh">"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+
+<span class="k">def</span> <span class="nf">get_tax_help</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">_cache</span><span class="p">[</span><span class="sh">"</span><span class="s">expires</span><span class="sh">"</span><span class="p">]:</span>
+        <span class="n">api_response</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
+          <span class="sh">"</span><span class="s">https://www.gov.uk/api/content/tax-help</span><span class="sh">"</span>
+        <span class="p">)</span>
+        <span class="n">content_data</span> <span class="o">=</span> <span class="n">api_response</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
+        <span class="n">_cache</span><span class="p">[</span><span class="sh">"</span><span class="s">data</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">content_data</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">details</span><span class="sh">"</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">body</span><span class="sh">"</span><span class="p">,</span> <span class="sh">""</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">_cache</span><span class="p">[</span><span class="sh">"</span><span class="s">expires</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">()</span> <span class="o">+</span> <span class="mi">3600</span>
+    <span class="k">return</span> <span class="n">_cache</span><span class="p">[</span><span class="sh">"</span><span class="s">data</span><span class="sh">"</span><span class="p">]</span>
+</code></pre></div>  </div>
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-cache">
+<div class="highlight"><pre class="highlight javascript"><code><span class="kd">let</span> <span class="nx">cache</span> <span class="o">=</span> <span class="p">{</span> <span class="na">body</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span> <span class="na">expires</span><span class="p">:</span> <span class="mi">0</span> <span class="p">};</span>
+
+<span class="k">async</span> <span class="kd">function</span> <span class="nf">getTaxHelp</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">if </span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nf">now</span><span class="p">()</span> <span class="o">&gt;</span> <span class="nx">cache</span><span class="p">.</span><span class="nx">expires</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">apiResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">fetch</span><span class="p">(</span>
+          <span class="dl">"</span><span class="s2">https://www.gov.uk/api/content/tax-help</span><span class="dl">"</span>
+        <span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">contentData</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">apiResponse</span><span class="p">.</span><span class="nf">json</span><span class="p">();</span>
+        <span class="nx">cache</span><span class="p">.</span><span class="nx">body</span> <span class="o">=</span> <span class="nx">contentData</span><span class="p">.</span><span class="nx">details</span><span class="p">?.</span><span class="nx">body</span> <span class="o">||</span> <span class="dl">""</span><span class="p">;</span>
+        <span class="nx">cache</span><span class="p">.</span><span class="nx">expires</span> <span class="o">=</span> <span class="nb">Date</span><span class="p">.</span><span class="nf">now</span><span class="p">()</span> <span class="o">+</span> <span class="mi">3600000</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="s2">`</span><span class="p">${</span><span class="nx">cache</span><span class="p">.</span><span class="nx">body</span><span class="p">}</span><span class="s2">`</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>  </div>
+</div>
+
+<!-- markdownlint-enable MD034 MD037 -->
+<h3 id="4-add-the-html-to-your-application">4. Add the HTML to your application</h3>
+<p>Now you can add the returned HTML to your application as needed. Here, we will
+add the content to a simple web page snippet with an <code>h1</code> heading.</p>
+<p>You also need to provide the CSS needed to style the HTML in your application,
+but this is omitted in the example.</p>
+
+<!-- markdownlint-disable MD034 MD037 -->
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+      <a class="govuk-tabs__tab" href="#ruby-display">
+        Ruby on Rails
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a class="govuk-tabs__tab" href="#python-display">
+        Python
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a class="govuk-tabs__tab" href="#node-display">
+        Node.js
+      </a>
+    </li>
+  </ul>
+  <div class="govuk-tabs__panel" id="ruby-display">
+<div class="highlight"><pre class="highlight ruby"><code><span class="nb">require</span> <span class="s2">"rest-client"</span>
+
+<span class="n">tax_help</span> <span class="o">=</span> <span class="no">Rails</span><span class="p">.</span><span class="nf">cache</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s2">"govuk/tax-help"</span><span class="p">,</span> <span class="ss">expires_in: </span><span class="mi">1</span><span class="p">.</span><span class="nf">hour</span><span class="p">)</span> <span class="k">do</span>
+  <span class="n">api_response</span> <span class="o">=</span> <span class="no">RestClient</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
+  <span class="s2">"https://www.gov.uk/api/content/tax-help"</span>
+  <span class="p">)</span>
+  <span class="n">content_data</span> <span class="o">=</span> <span class="no">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="n">api_response</span><span class="p">.</span><span class="nf">body</span><span class="p">)</span>
+  <span class="n">content_data</span><span class="p">.</span><span class="nf">dig</span><span class="p">(</span><span class="s2">"details"</span><span class="p">,</span> <span class="s2">"body"</span><span class="p">)</span>
 <span class="k">end</span>
 
-<span class="n">content</span> <span class="o">=</span> <span class="s2">"&lt;h1&gt;GOV.UK Tax Help&lt;/h1&gt;&lt;div&gt;</span><span class="si">#{</span><span class="n">tax_help</span><span class="si">}</span><span class="s2">&lt;/div&gt;"</span>
-</code></pre></div>
-<!-- markdownlint-enable MD013 -->
-<p>In this example we utilise the Rails cache layer so that we can infrequently
-access the content without concerns of hitting the
-<a href="reference.html#rate-limiting">rate limit</a>.</p>
-<p>We then use the API to access the content for
-<a href="https://www.gov.uk/tax-help">Tax Help</a>. In the response we access the <code>body</code>
-field from within the <code>details</code> object. We store this to a variable <code>tax_help</code>.</p>
-<p>Finally we embed this in our own HTML and are ready to output to users.</p>
+<span class="n">html</span> <span class="o">=</span> <span class="s2">"&lt;h1&gt;GOV.UK Tax Help&lt;/h1&gt;&lt;div&gt;</span><span class="si">#{</span><span class="n">tax_help</span><span class="si">}</span><span class="s2">&lt;/div&gt;"</span>
+</code></pre></div>  </div>
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-display">
+<div class="highlight"><pre class="highlight python"><code><span class="kn">import</span> <span class="n">time</span><span class="p">,</span> <span class="n">requests</span>
+
+<span class="n">_cache</span> <span class="o">=</span> <span class="p">{</span><span class="sh">"</span><span class="s">data</span><span class="sh">"</span><span class="p">:</span> <span class="bp">None</span><span class="p">,</span> <span class="sh">"</span><span class="s">expires</span><span class="sh">"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+
+<span class="k">def</span> <span class="nf">get_tax_help</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">_cache</span><span class="p">[</span><span class="sh">"</span><span class="s">expires</span><span class="sh">"</span><span class="p">]:</span>
+        <span class="n">api_response</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span>
+          <span class="sh">"</span><span class="s">https://www.gov.uk/api/content/tax-help</span><span class="sh">"</span>
+        <span class="p">)</span>
+        <span class="n">content_data</span> <span class="o">=</span> <span class="n">api_response</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
+        <span class="n">_cache</span><span class="p">[</span><span class="sh">"</span><span class="s">data</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">content_data</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">details</span><span class="sh">"</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">body</span><span class="sh">"</span><span class="p">,</span> <span class="sh">""</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">_cache</span><span class="p">[</span><span class="sh">"</span><span class="s">expires</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">()</span> <span class="o">+</span> <span class="mi">3600</span>
+    <span class="k">return</span> <span class="n">_cache</span><span class="p">[</span><span class="sh">"</span><span class="s">data</span><span class="sh">"</span><span class="p">]</span>
+
+<span class="n">tax_help</span> <span class="o">=</span> <span class="nf">get_tax_help</span><span class="p">()</span>
+<span class="n">html</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"</span><span class="s">&lt;h1&gt;GOV.UK Tax Help&lt;/h1&gt;&lt;div&gt;</span><span class="si">{</span><span class="n">tax_help</span><span class="si">}</span><span class="s">&lt;/div&gt;</span><span class="sh">"</span>
+</code></pre></div>  </div>
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-display">
+<div class="highlight"><pre class="highlight javascript"><code><span class="kd">let</span> <span class="nx">cache</span> <span class="o">=</span> <span class="p">{</span> <span class="na">body</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span> <span class="na">expires</span><span class="p">:</span> <span class="mi">0</span> <span class="p">};</span>
+
+<span class="k">async</span> <span class="kd">function</span> <span class="nf">getTaxHelp</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">if </span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nf">now</span><span class="p">()</span> <span class="o">&gt;</span> <span class="nx">cache</span><span class="p">.</span><span class="nx">expires</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">apiResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">fetch</span><span class="p">(</span>
+          <span class="dl">"</span><span class="s2">https://www.gov.uk/api/content/tax-help</span><span class="dl">"</span>
+        <span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">contentData</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">apiResponse</span><span class="p">.</span><span class="nf">json</span><span class="p">();</span>
+        <span class="nx">cache</span><span class="p">.</span><span class="nx">body</span> <span class="o">=</span> <span class="nx">contentData</span><span class="p">.</span><span class="nx">details</span><span class="p">?.</span><span class="nx">body</span> <span class="o">||</span> <span class="dl">""</span><span class="p">;</span>
+        <span class="nx">cache</span><span class="p">.</span><span class="nx">expires</span> <span class="o">=</span> <span class="nb">Date</span><span class="p">.</span><span class="nf">now</span><span class="p">()</span> <span class="o">+</span> <span class="mi">3600000</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="s2">`</span><span class="p">${</span><span class="nx">cache</span><span class="p">.</span><span class="nx">body</span><span class="p">}</span><span class="s2">`</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">taxHelp</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">getTaxHelp</span><span class="p">();</span>
+<span class="kd">const</span> <span class="nx">html</span> <span class="o">=</span> <span class="s2">`&lt;h1&gt;GOV.UK Tax Help&lt;/h1&gt;&lt;div&gt;</span><span class="p">${</span><span class="nx">taxHelp</span><span class="p">}</span><span class="s2">&lt;/div&gt;`</span><span class="p">;</span>
+</code></pre></div>  </div>
+</div>
+
+<!-- markdownlint-enable MD034 MD037 -->
+<h2 id="next-steps">Next steps</h2>
+<p>Now that you know how to retrieve and display a piece of content from the GOV.UK
+Content API, you can:</p>
+
+<ul>
+<li><a href="reference.html">look up additional data from the API response</a></li>
+<li><a href="security-compliance.html">understand how the API approaches security and compliance</a></li>
+</ul>
 
             
           </main>
 
           <aside>
               <ul class="contribution-banner">
-                <li><a href="https://github.com/alphagov/govuk-content-api-docs/blob/main/source/retrieve-and-display.html.md">View source</a></li>
+                <li><a href="https://github.com/alphagov/govuk-content-api-docs/blob/main/source/retrieve-and-display.html.md.erb">View source</a></li>
                 <li><a href="https://github.com/alphagov/govuk-content-api-docs/issues/new?body=Problem+with+%27Retrieve+and+display+GOV.UK+content%27+%28https%3A%2F%2Fcontent-api.publishing.service.gov.uk%2Fretrieve-and-display.html%29&amp;labels=bug&amp;title=Re%3A+%27Retrieve+and+display+GOV.UK+content%27">Report problem</a></li>
                 <li><a href="https://github.com/alphagov/govuk-content-api-docs">GitHub Repo</a></li>
               </ul>

@@ -322,6 +322,31 @@ data-module="govuk-service-navigation"
   </li>
   <li>
     <a href="./retrieve-and-display.html"><span>Retrieve and display GOV.UK content</span></a>
+    <ul>
+      <li>
+        <a href="./retrieve-and-display.html#retrieve-and-display-gov-uk-content-before-you-start"><span>Before you start</span></a>
+      </li>
+      <li>
+        <a href="./retrieve-and-display.html#retrieve-and-display-a-piece-of-content"><span>Retrieve and display a piece of content</span></a>
+        <ul>
+          <li>
+            <a href="./retrieve-and-display.html#1-retrieve-a-piece-of-content-from-the-api"><span>1. Retrieve a piece of content from the API</span></a>
+          </li>
+          <li>
+            <a href="./retrieve-and-display.html#2-extract-the-content-body"><span>2. Extract the content body</span></a>
+          </li>
+          <li>
+            <a href="./retrieve-and-display.html#3-cache-the-html"><span>3. Cache the HTML</span></a>
+          </li>
+          <li>
+            <a href="./retrieve-and-display.html#4-add-the-html-to-your-application"><span>4. Add the HTML to your application</span></a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="./retrieve-and-display.html#retrieve-and-display-gov-uk-content-next-steps"><span>Next steps</span></a>
+      </li>
+    </ul>
   </li>
   <li>
     <a href="./reference.html"><span>GOV.UK Content API v1.0.0</span></a>
@@ -374,12 +399,17 @@ data-module="govuk-service-navigation"
         <a href="./security-compliance.html#security-patches"><span>Security patches</span></a>
       </li>
       <li>
-        <a href="./security-compliance.html#report-vulnerabilities"><span>Report vulnerabilities</span></a>
+        <a href="./security-compliance.html#report-a-vulnerability"><span>Report a vulnerability</span></a>
       </li>
     </ul>
   </li>
   <li>
     <a href="./support.html"><span>Support</span></a>
+    <ul>
+      <li>
+        <a href="./support.html#versioning"><span>Versioning</span></a>
+      </li>
+    </ul>
   </li>
 </ul>
 
@@ -392,27 +422,28 @@ data-module="govuk-service-navigation"
           <main id="content" class="technical-documentation" data-module="anchored-headings">
             <h1 id="security-and-compliance">Security and compliance</h1>
 <h2 id="https">HTTPS</h2>
-<p>GOV.UK Content API follows government HTTPS security guidelines. The
-Hypertext Transfer Protocol Secure (HTTPS), which involves the Transport Layer
-Security (TLS) protocol, is used by the platform to provide secure connections.</p>
+<p>The GOV.UK Content API follows UK government HTTPS security guidelines. The API
+platform uses Hypertext Transfer Protocol Secure (HTTPS) over Transport Layer
+Security (TLS) to provide secure connections.</p>
 <h2 id="security-patches">Security patches</h2>
-<p>We treat security vulnerabilities in the platform and library code in the GOV.UK
-Content API as our highest priority. The codebase will be updated as soon as
-possible when vulnerabilities are discovered or reported.</p>
-<p>We frequently upgrade the framework and library code in GOV.UK Content API
-to the latest versions for security and feature enhancements.</p>
-<h2 id="report-vulnerabilities">Report vulnerabilities</h2>
-<p>If you believe there is a security issue with GOV.UK Content API, <a href="https://github.com/alphagov/.github/blob/master/SECURITY.md">read our security
-policy</a>
-and <a href="https://github.com/alphagov/.github/blob/master/SECURITY.md#reporting-a-vulnerability">contact us immediately</a>.</p>
-<p>Please don’t disclose the suspected breach publicly until it has been fixed.</p>
+<p>The Government Digital Service (GDS) treats security vulnerabilities which are
+discovered or reported as affecting the GOV.UK Content API as a high priority.</p>
+<p>We assess and patch vulnerabilities when we identify them based on their severity
+and impact, and regularly update framework and library dependencies to ensure we
+incorporate the latest security fixes.</p>
+<h2 id="report-a-vulnerability">Report a vulnerability</h2>
+<p>If you suspect a security vulnerability affecting the GOV.UK Content API, please
+<a href="https://github.com/alphagov/.github/blob/master/SECURITY.md">read our security policy</a> and <a href="https://github.com/alphagov/.github/blob/master/SECURITY.md#reporting-a-vulnerability">follow the steps</a>
+to report the vulnerability.</p>
+<p>Please do not publicly disclose the suspected vulnerability until you are informed
+that it has been fixed.</p>
 
             
           </main>
 
           <aside>
               <ul class="contribution-banner">
-                <li><a href="https://github.com/alphagov/govuk-content-api-docs/blob/main/source/security-compliance.html.md">View source</a></li>
+                <li><a href="https://github.com/alphagov/govuk-content-api-docs/blob/main/source/security-compliance.html.md.erb">View source</a></li>
                 <li><a href="https://github.com/alphagov/govuk-content-api-docs/issues/new?body=Problem+with+%27Security+and+compliance%27+%28https%3A%2F%2Fcontent-api.publishing.service.gov.uk%2Fsecurity-compliance.html%29&amp;labels=bug&amp;title=Re%3A+%27Security+and+compliance%27">Report problem</a></li>
                 <li><a href="https://github.com/alphagov/govuk-content-api-docs">GitHub Repo</a></li>
               </ul>
