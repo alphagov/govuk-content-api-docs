@@ -45,6 +45,9 @@ Use the GOV.UK Content API to make a GET request to the API URL for
 
 <!-- markdownlint-disable MD034 MD037 -->
 <div class="govuk-tabs" data-module="govuk-tabs">
+  <h4 class="govuk-tabs__title">
+    Code samples
+  </h4>
   <ul class="govuk-tabs__list">
     <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
       <a class="govuk-tabs__tab" href="#ruby-retrieve">
@@ -63,6 +66,7 @@ Use the GOV.UK Content API to make a GET request to the API URL for
     </li>
   </ul>
   <div class="govuk-tabs__panel" id="ruby-retrieve">
+    <h5 class="govuk-heading-m">Ruby on Rails</h5>
     <% code("ruby") do %>
 require "rest-client"
 
@@ -73,6 +77,7 @@ content_data = JSON.parse(api_response.body)
     <% end %>
   </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-retrieve">
+    <h5 class="govuk-heading-m">Python</h5>
     <% code("python") do %>
 import requests
 
@@ -83,6 +88,7 @@ content_data = api_response.json()
     <% end %>
   </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-retrieve">
+    <h5 class="govuk-heading-m">Node.js</h5>
     <% code("javascript") do %>
 const apiResponse = await fetch(
   "https://www.gov.uk/api/content/tax-help"
@@ -100,6 +106,9 @@ HTML.
 
 <!-- markdownlint-disable MD034 MD037 -->
 <div class="govuk-tabs" data-module="govuk-tabs">
+  <h4 class="govuk-tabs__title">
+    Code samples
+  </h4>
   <ul class="govuk-tabs__list">
     <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
       <a class="govuk-tabs__tab" href="#ruby-extract">
@@ -118,6 +127,7 @@ HTML.
     </li>
   </ul>
   <div class="govuk-tabs__panel" id="ruby-extract">
+    <h5 class="govuk-heading-m">Ruby on Rails</h5>
     <% code("ruby") do %>
 require "rest-client"
 
@@ -129,6 +139,7 @@ tax_help = content_data.dig("details", "body")
     <% end %>
   </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-extract">
+    <h5 class="govuk-heading-m">Python</h5>
     <% code("python") do %>
 import requests
 
@@ -140,6 +151,7 @@ tax_help = content_data.get("details", {}).get("body", "")
     <% end %>
   </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-extract">
+    <h5 class="govuk-heading-m">Node.js</h5>
     <% code("javascript") do %>
 const apiResponse = await fetch(
   "https://www.gov.uk/api/content/tax-help"
@@ -164,6 +176,9 @@ time.
 
 <!-- markdownlint-disable MD034 MD037 -->
 <div class="govuk-tabs" data-module="govuk-tabs">
+  <h4 class="govuk-tabs__title">
+    Code samples
+  </h4>
   <ul class="govuk-tabs__list">
     <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
       <a class="govuk-tabs__tab" href="#ruby-cache">
@@ -182,6 +197,7 @@ time.
     </li>
   </ul>
   <div class="govuk-tabs__panel" id="ruby-cache">
+    <h5 class="govuk-heading-m">Ruby on Rails</h5>
     <% code("ruby") do %>
 require "rest-client"
 
@@ -195,6 +211,7 @@ end
     <% end %>
   </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-cache">
+    <h5 class="govuk-heading-m">Python</h5>
     <% code("python") do %>
 import time, requests
 
@@ -215,6 +232,7 @@ def get_tax_help():
     <% end %>
   </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-cache">
+    <h5 class="govuk-heading-m">Node.js</h5>
     <% code("javascript") do %>
 let cache = { body: null, expires: 0 };
 
@@ -244,6 +262,9 @@ but this is omitted in the example.
 
 <!-- markdownlint-disable MD034 MD037 -->
 <div class="govuk-tabs" data-module="govuk-tabs">
+  <h4 class="govuk-tabs__title">
+    Code samples
+  </h4>
   <ul class="govuk-tabs__list">
     <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
       <a class="govuk-tabs__tab" href="#ruby-display">
@@ -262,6 +283,7 @@ but this is omitted in the example.
     </li>
   </ul>
   <div class="govuk-tabs__panel" id="ruby-display">
+    <h5 class="govuk-heading-m">Ruby on Rails</h5>
     <% code("ruby") do %>
 require "rest-client"
 
@@ -277,6 +299,7 @@ html = "<h1>GOV.UK Tax Help</h1><div>#{tax_help}</div>"
     <% end %>
   </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="python-display">
+    <h5 class="govuk-heading-m">Python</h5>
     <% code("python") do %>
 import time, requests
 
@@ -300,6 +323,7 @@ html = f"<h1>GOV.UK Tax Help</h1><div>{tax_help}</div>"
     <% end %>
   </div>
   <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="node-display">
+    <h5 class="govuk-heading-m">Node.js</h5>
     <% code("javascript") do %>
 let cache = { body: null, expires: 0 };
 
