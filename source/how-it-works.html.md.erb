@@ -9,19 +9,20 @@ weight: 30
 
 # <%= current_page.data.title %>
 
-This page explains how the GOV.UK Content API represents GOV.UK content and
-describes the data it returns.
+This page explains how the <%= data.api_names.content %> represents GOV.UK content
+and describes the data it returns.
 
 <%= partial "partials/content_api_def" %>
 
-## What the GOV.UK Content API returns
+## What the <%= data.api_names.content %> returns
 
-A successful request to the GOV.UK Content API returns a JSON response representing
-a piece of content, conforming to the [`ContentItem`][content-item] schema.
+A successful request to the <%= data.api_names.content %> returns a JSON response
+representing a piece of content, conforming to the [`ContentItem`][content-item]
+schema.
 
 You can retrieve this data for a supported GOV.UK page by including the page's
-path in a request to the GOV.UK Content API. For example, for the [VAT rates](https://www.gov.uk/vat-rates)
-page:
+path in a request to the <%= data.api_names.content %>. For example, for the
+[VAT rates](https://www.gov.uk/vat-rates) page:
 
 ```shell
 curl https://www.gov.uk/api/content/vat-rates
@@ -47,8 +48,8 @@ Every successful API response has a `base_path` field. This field always has the
 same value as the [path parameter][path-get-parameters] used to identify the content
 in the API request.
 
-This is called the _base_ path because it is the canonical path to the piece
-of content. Some pieces of content may appear on [multiple pages](#canonical-paths-and-redirects)
+This is called the _base_ path because it is the canonical path to the piece of
+content. Some pieces of content may appear on [multiple pages](#canonical-paths-and-redirects)
 on the GOV.UK website.
 
 ### Document types and schema names
@@ -100,9 +101,10 @@ and [`links`](#links) fields. The following sections explain these effects.
 
 (The `body` in this example has been shortened for presentation here.)
 
-The `details` field in an API response is an object that contains data in an appropriate
-structure for the piece of content. This structure is defined by the [JSON schema](#document-types-and-schema-names)
-identified in the `schema_name` field.
+The `details` field in an API response is an object that contains data in an
+appropriate structure for the piece of content. This structure is defined by the
+[JSON schema](#document-types-and-schema-names) identified in the `schema_name`
+field.
 
 In the [VAT rates][vat-rates-api] example, the [`answer`][answer-schema] schema
 is used. This `answer` schema specifies the following for the `details` field:
@@ -179,10 +181,10 @@ Some fields in the API response, such as the `body` of the `details` object, may
 contain content formatted using [Govspeak][govspeak]. Govspeak is a simplified
 Markdown syntax developed for GOV.UK.
 
-The GOV.UK Content API converts this Govspeak into HTML before returning it in
-the response. This means you can render the content in your application with its
-intended structure, such as headings, lists and links, without needing
-to implement your own Govspeak parser.
+The <%= data.api_names.content %> converts this Govspeak into HTML before returning
+it in the response. This means you can render the content in your application with
+its intended structure, such as headings, lists and links, without needing to
+implement your own Govspeak parser.
 
 The API response does not return CSS with this HTML, so you must provide the CSS
 needed to style the content in your application or service.
@@ -191,14 +193,14 @@ needed to style the content in your application or service.
 
 ### Canonical paths and redirects
 
-A single piece of content served by the GOV.UK Content API can be used to render
-multiple pages on the GOV.UK website. For example, the [local laws and customs]
-[thailand-laws-customs] for Thailand are available as a standalone page, and also
-as one part of a [printable guide][thailand-print].
+A single piece of content served by the <%= data.api_names.content %> can be used
+to render multiple pages on the GOV.UK website. For example, the [local laws and
+customs][thailand-laws-customs] for Thailand are available as a standalone page,
+and also as one part of a [printable guide][thailand-print].
 
 The canonical path to the piece of content for both of these pages is
 [/foreign-travel-advice/thailand][thailand-api], and you can retrieve this content
-using the GOV.UK Content API.
+using the <%= data.api_names.content %>.
 
 If you request this piece of content using the path to the standalone page
 `/foreign-travel-advice/thailand/local-laws-and-customs`, the API returns a 303
@@ -237,13 +239,14 @@ its status. For example,
 [The complete routine immunisation schedule 2013 to 2014][immunisation-withdrawn]
 was withdrawn because the content became out of date.
 
-In a response from the GOV.UK Content API for a piece of withdrawn content, this
-status is indicated using the [`withdrawn_notice`][withdrawn-notice] field.
+In a response from the <%= data.api_names.content %> for a piece of withdrawn
+content, this status is indicated using the [`withdrawn_notice`][withdrawn-notice]
+field.
 
 ## Next steps
 
-Now that you understand how the GOV.UK Content API represents a piece of content,
-you can:
+Now that you understand how the <%= data.api_names.content %> represents a piece
+of content, you can:
 
 - [retrieve and display GOV.UK content][retrieve-and-display]
 - [look up specific data from the API response][api-reference]
