@@ -393,9 +393,8 @@ it in a format that your services, tools and products can consume directly.</p>
 </ul>
 <p><a href="support.html">Contact us</a> if you have any questions or feedback.</p>
 <h2 id="what-you-can-do-with-this-api">What you can do with this API</h2>
-<p>You can use the GOV.UK Content API for building services, tools and
-products which incorporate content from GOV.UK, and for keeping that content up
-to date.</p>
+<p>You can use the GOV.UK Content API for building services, tools and products which
+incorporate content from GOV.UK, and for keeping that content up to date.</p>
 <p>The GOV.UK Content API returns a JSON representation of a live page
 from the GOV.UK website. The response includes page metadata, links to
 related content, and the page body as HTML. This provides a more convenient and
@@ -406,18 +405,18 @@ a page. You could then retrieve that organisation&rsquo;s policies from another 
 <p>Our <a href="reference.html">API reference</a> describes the API endpoints and response format
 a developer can expect.</p>
 <h2 id="what-you-cannot-do-with-this-api">What you cannot do with this API</h2>
-<p>The content and metadata you can access using the GOV.UK Content API
-are limited to live pages on the GOV.UK website, published on the <code>www.gov.uk</code>
-domain. For example, here are some pages that you <strong>can</strong> access using the API:</p>
+<p>The content and metadata you can access using the GOV.UK Content API are limited
+to live pages on the GOV.UK website, published on the <code>www.gov.uk</code> domain.
+For example, here are some pages that you <strong>can</strong> access using the API:</p>
 
 <ul>
 <li><a href="https://www.gov.uk/holiday-entitlement-rights">Holiday entitlement rights</a> on <code>www.gov.uk</code></li>
 <li><a href="https://www.gov.uk/self-assessment-tax-returns/registering">Registering for Self Assessment</a> on <code>www.gov.uk</code></li>
 <li><a href="https://www.gov.uk/become-apprentice/pay-and-conditions">Pay and conditions</a> on <code>www.gov.uk</code></li>
 </ul>
-<p>The GOV.UK Content API does not provide access to content from websites
-on other subdomains of <code>gov.uk</code>, such as <code>blog.gov.uk</code>. The following are examples
-of pages that you <strong>cannot</strong> access using the API:</p>
+<p>The GOV.UK Content API does not provide access to content from websites on other
+subdomains of <code>gov.uk</code>, such as <code>blog.gov.uk</code>. The following are examples of pages
+that you <strong>cannot</strong> access using the API:</p>
 
 <ul>
 <li><a href="https://naturalengland.blog.gov.uk/2026/10/23/transforming-towns-and-cities-for-people-and-nature/">Transforming towns and cities for people and nature</a> on <code>blog.gov.uk</code></li>
@@ -427,23 +426,24 @@ of pages that you <strong>cannot</strong> access using the API:</p>
 such as date, type, or page relationship. You can only retrieve content by path,
 as described in <a href="get-started.html">Get started</a>.</p>
 <p>If you want to search or filter for GOV.UK content before retrieving it, use the
-<a href="https://docs.publishing.service.gov.uk/repos/search-api.html">GOV.UK Content API</a>.</p>
+<a href="https://docs.publishing.service.gov.uk/repos/search-api.html">GOV.UK Search API</a>.</p>
 <h3 id="types-of-content-available-from-this-api">Types of content available from this API</h3>
-<p>Some fields in the API response from the GOV.UK Content API contain HTML.
-This HTML may reference images, attachments or other files, but you cannot use the
-API to return those files directly. Instead you must retrieve, for example, a referenced
+<p>Some fields in the API response from the GOV.UK Content API contain HTML. This
+HTML may reference images, attachments or other files, but you cannot use the API
+to return those files directly. Instead you must retrieve, for example, a referenced
 image file directly from its source by other means.</p>
 <p>In addition, you can only access content from static pages on the GOV.UK website
 using this API. Content from dynamic pages (for example, from a search, or using
 data that changes over time) is not available from this API.</p>
-<p>Some types of content are still being migrated to the GOV.UK Content API. In such cases, you may encounter a placeholder page which holds no content,
-or a redirect to a catch-all destination for unmigrated content. You can find more
-information in the <a href="reference.html">API reference</a>.</p>
+<p>Some types of content are still being migrated to the GOV.UK Content API. In such
+cases, you may encounter a placeholder page which holds no content, or a redirect
+to a catch-all destination for unmigrated content. You can find more information
+in the <a href="reference.html">API reference</a>.</p>
 <p>You cannot access historic content using this API. If you want to access historic
 content, you can get this from the <a href="http://webarchive.nationalarchives.gov.uk/*/https://www.gov.uk/">UK Government Web Archive</a>.</p>
 <h2 id="who-can-use-this-api">Who can use this API</h2>
-<p>The GOV.UK Content API is public, and anyone can use it. You do not
-need to seek permission or sign any agreements to use this API.</p>
+<p>The GOV.UK Content API is public, and anyone can use it. You do not need to seek
+permission or sign any agreements to use this API.</p>
 
             
           </main>
