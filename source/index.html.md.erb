@@ -9,10 +9,10 @@ weight: 10
 
 # <%= current_page.data.title %>
 
-The GOV.UK Content API is a public, read-only API for retrieving content and metadata
-from supported pages on the [GOV.UK][gov-uk] website. This information is available
-to any member of the public, but the API provides it in a format that your services,
-tools and products can consume directly.
+<%= partial "partials/content_api_def" %>
+
+This information is available to any member of the public, but the API provides
+it in a format that your services, tools and products can consume directly.
 
 This technical documentation gives you information on:
 
@@ -27,8 +27,8 @@ This technical documentation gives you information on:
 You can use the GOV.UK Content API for building services, tools and products which
 incorporate content from GOV.UK, and for keeping that content up to date.
 
-The GOV.UK Content API returns a [JSON][json-def] representation of a live page
-from the [GOV.UK][gov-uk] website. The response includes page metadata, links to
+The GOV.UK Content API returns a JSON representation of a live page
+from the GOV.UK website. The response includes page metadata, links to
 related content, and the page body as HTML. This provides a more convenient and
 predictable interface than scraping the HTML from web pages.
 
@@ -42,7 +42,7 @@ a developer can expect.
 ## What you cannot do with this API
 
 The content and metadata you can access using the GOV.UK Content API are limited
-to live pages on the [GOV.UK][gov-uk] website, published on the `www.gov.uk` domain.
+to live pages on the GOV.UK website, published on the `www.gov.uk` domain.
 For example, here are some pages that you **can** access using the API:
 
 - [Holiday entitlement rights][holiday-entitlement-rights] on `www.gov.uk`
@@ -61,7 +61,7 @@ such as date, type, or page relationship. You can only retrieve content by path,
 as described in [Get started][get-started].
 
 If you want to search or filter for GOV.UK content before retrieving it, use the
-[GOV.UK Search API][search-api].
+[<%= data.api_names.search %>][search-api].
 
 ### Types of content available from this API
 
@@ -90,8 +90,6 @@ permission or sign any agreements to use this API.
 [api-reference]: /reference.html
 [support]: /support.html
 [get-started]: /get-started.html
-[gov-uk]: https://www.gov.uk/
-[json-def]: https://en.wikipedia.org/wiki/JSON
 [national-archives]: http://webarchive.nationalarchives.gov.uk/*/https://www.gov.uk/
 [holiday-entitlement-rights]: https://www.gov.uk/holiday-entitlement-rights
 [self-assessment-tax-returns]: https://www.gov.uk/self-assessment-tax-returns/registering
