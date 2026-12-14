@@ -413,10 +413,14 @@ data-module="govuk-service-navigation"
         <div class="app-pane__content toc-open-disabled" aria-label="Content">
           <main id="content" class="technical-documentation" data-module="anchored-headings">
             <h1 id="gov-uk-content-api">GOV.UK Content API</h1>
-<p>The GOV.UK Content API is a public, read-only API for retrieving content and metadata
-from supported pages on the <a href="https://www.gov.uk/">GOV.UK</a> website. This information is available
-to any member of the public, but the API provides it in a format that your services,
-tools and products can consume directly.</p>
+
+<!-- markdownlint-disable-file MD041 -->
+
+<p>The GOV.UK Content API is a public, read-only API that provides access
+to the content and metadata for supported pages on the <a href="https://www.gov.uk/">GOV.UK</a> website
+as <a href="https://en.wikipedia.org/wiki/JSON">JSON</a>.</p>
+<p>This information is available to any member of the public, but the API provides
+it in a format that your services, tools and products can consume directly.</p>
 <p>This technical documentation gives you information on:</p>
 
 <ul>
@@ -428,8 +432,8 @@ tools and products can consume directly.</p>
 <h2 id="what-you-can-do-with-this-api">What you can do with this API</h2>
 <p>You can use the GOV.UK Content API for building services, tools and products which
 incorporate content from GOV.UK, and for keeping that content up to date.</p>
-<p>The GOV.UK Content API returns a <a href="https://en.wikipedia.org/wiki/JSON">JSON</a> representation of a live page
-from the <a href="https://www.gov.uk/">GOV.UK</a> website. The response includes page metadata, links to
+<p>The GOV.UK Content API returns a JSON representation of a live page
+from the GOV.UK website. The response includes page metadata, links to
 related content, and the page body as HTML. This provides a more convenient and
 predictable interface than scraping the HTML from web pages.</p>
 <p>The information returned by the API includes links between related GOV.UK content.
@@ -439,7 +443,7 @@ a page. You could then retrieve that organisation&rsquo;s policies from another 
 a developer can expect.</p>
 <h2 id="what-you-cannot-do-with-this-api">What you cannot do with this API</h2>
 <p>The content and metadata you can access using the GOV.UK Content API are limited
-to live pages on the <a href="https://www.gov.uk/">GOV.UK</a> website, published on the <code>www.gov.uk</code> domain.
+to live pages on the GOV.UK website, published on the <code>www.gov.uk</code> domain.
 For example, here are some pages that you <strong>can</strong> access using the API:</p>
 
 <ul>
