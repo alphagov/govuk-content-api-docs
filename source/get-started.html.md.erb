@@ -9,7 +9,8 @@ weight: 20
 
 # <%= current_page.data.title %>
 
-This guide walks you through using the GOV.UK Content API for the first time.
+This guide walks you through using the <%= data.api_names.content %> for the first
+time.
 
 You can use this guide if you are a developer or a non-developer who understands
 the basics of [APIs][api-def]. You'll retrieve GOV.UK content by making a GET
@@ -25,11 +26,11 @@ Make sure you have one of the following tools:
 ## Authentication
 
 You do not need to authenticate or include any custom HTTP headers to use the
-GOV.UK Content API.
+<%= data.api_names.content %>.
 
 ## Base URL
 
-The base URL for all requests to the GOV.UK Content API is:
+The base URL for all requests to the <%= data.api_names.content %> is:
 
 ```txt
 https://www.gov.uk/api/content/
@@ -37,7 +38,7 @@ https://www.gov.uk/api/content/
 
 ## Make your first API request
 
-To make your first request to the GOV.UK Content API:
+To make your first request to the <%= data.api_names.content %>:
 
 1. Choose a page on the GOV.UK website, for example [https://www.gov.uk/take-pet-abroad][take-pet-abroad].
 1. Make a note of the URL component after the domain, which for our example is:
@@ -57,7 +58,7 @@ contained in this response are explained in the [API reference][api-reference].
 
 Now that you've made your first API request, you can:
 
-- [learn how the GOV.UK Content API works][how-it-works]
+- [learn how the <%= data.api_names.content %> works][how-it-works]
 - [retrieve and display GOV.UK content][retrieve-and-display]
 
 [api-def]: https://en.wikipedia.org/wiki/API

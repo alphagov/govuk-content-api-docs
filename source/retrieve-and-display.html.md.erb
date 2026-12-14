@@ -7,7 +7,7 @@ product: content-api
 weight: 40
 ---
 
-# Retrieve and display GOV.UK content
+# <%= current_page.data.title %>
 
 This guide takes you through a complete example of retrieving a piece of content
 from GOV.UK and adding it to your application or service. You'll also apply
@@ -27,20 +27,21 @@ Make sure you have:
 - a command line where you can run your code
 
 You must also complete the [Get started][get-started] guide, and have an
-understanding of [How the GOV.UK Content API works][how-it-works] before you start.
+understanding of [How the <%= data.api_names.content %> works][how-it-works]
+before you start.
 
 ## Retrieve and display a piece of content
 
 In this section, you will learn how to:
 
-- retrieve a piece of content using the GOV.UK Content API
+- retrieve a piece of content using the <%= data.api_names.content %>
 - extract the content body from the API response
 - cache the HTML from the content body
 - add the HTML to your application
 
 ### 1. Retrieve a piece of content from the API
 
-Use the GOV.UK Content API to make a GET request to the API URL for
+Use the <%= data.api_names.content %> to make a GET request to the API URL for
 [Get help with tax][tax-help]. Parse the API response as JSON and store the result.
 
 <!-- markdownlint-disable MD034 MD037 -->
