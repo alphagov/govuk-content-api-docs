@@ -42,20 +42,8 @@ a developer can expect.
 
 ## What you cannot do with this API
 
-The content and metadata you can access using the <%= data.api_names.content %>
-are limited to live pages on the GOV.UK website, published on the `www.gov.uk`
-domain. For example, here are some pages that you **can** access using the API:
-
-- [Holiday entitlement rights][holiday-entitlement-rights] on `www.gov.uk`
-- [Registering for Self Assessment][self-assessment-tax-returns] on `www.gov.uk`
-- [Pay and conditions][pay-and-conditions] on `www.gov.uk`
-
-The <%= data.api_names.content %> does not provide access to content from websites
-on other subdomains of `gov.uk`, such as `blog.gov.uk`. The following are examples
-of pages that you **cannot** access using the API:
-
-- [Transforming towns and cities for people and nature][people-and-nature] on `blog.gov.uk`
-- [Using GOV.UK Pay][using-govuk-pay] on `payments.service.gov.uk`
+<%= partial "partials/access_only_govuk",
+    locals: { api_name: data.api_names.content } %>
 
 You also **cannot** use this API to search GOV.UK content, or use any filters
 such as date, type, or page relationship. You can only retrieve content by path,
@@ -92,9 +80,4 @@ need to seek permission or sign any agreements to use this API.
 [support]: /support.html
 [get-started]: /get-started.html
 [national-archives]: http://webarchive.nationalarchives.gov.uk/*/https://www.gov.uk/
-[holiday-entitlement-rights]: https://www.gov.uk/holiday-entitlement-rights
-[self-assessment-tax-returns]: https://www.gov.uk/self-assessment-tax-returns/registering
-[pay-and-conditions]: https://www.gov.uk/become-apprentice/pay-and-conditions
-[people-and-nature]: https://naturalengland.blog.gov.uk/2026/10/23/transforming-towns-and-cities-for-people-and-nature/
-[using-govuk-pay]: https://payments.service.gov.uk/using-govuk-pay/
 [search-api]: https://docs.publishing.service.gov.uk/repos/search-api.html
