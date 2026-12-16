@@ -26,121 +26,76 @@ endpoints and the response format.
 
 ## What you can do with this API
 
-This API is useful for applications that incorporate content from GOV.UK and
-for keeping that content up to date. It provides a more accessible and
-predictable interface than what can be achieved through scraping HTML pages.
+You can use the GOV.UK Content API for building services, tools and products which
+incorporate content from GOV.UK, and for keeping that content up to date.
 
-You can navigate between content within this API by utilising links. For
-example, for a page you could access the government organisation that published
-the page and then navigate to feature policies of that organisation.
+The GOV.UK Content API returns a JSON representation of a live page
+from the GOV.UK website. The response includes page metadata, links to
+related content, and the page body as HTML. This provides a more convenient and
+predictable interface than scraping the HTML from web pages.
 
-## What you can't do with this API
+The information returned by the API includes links between related GOV.UK content.
+For example, a response may identify the government organisation that published
+a page. You could then retrieve that organisation's policies from another page.
 
-The content within this API is limited to pages hosted on
-[`www.gov.uk`](https://www.gov.uk) and does not include other websites that are
-subdomains of `gov.uk`.
+Our [API reference][api-reference] describes the API endpoints and response format
+a developer can expect.
 
-This API includes only the pages on GOV.UK that are available as HTML and does
-not allow direct access to attachments or images. These files however are
-associated with their HTML content and can be accessed.
+## What you cannot do with this API
 
-Not all content is available. For example, content that is generated
-dynamically (such as through a search) is not available. Some types of content
-may still be being migrated to utilise this API and these could appear
-as placeholder documents without any content or as redirections to a
-catch-all content item that represents a group of unmigrated content.
+The content and metadata you can access using the GOV.UK Content API are limited
+to live pages on the GOV.UK website, published on the `www.gov.uk` domain.
+For example, here are some pages that you **can** access using the API:
 
-If you wish to access historic content this can currently be done
-through the [National Archives][].
+- [Holiday entitlement rights][holiday-entitlement-rights] on `www.gov.uk`
+- [Registering for Self Assessment][self-assessment-tax-returns] on `www.gov.uk`
+- [Pay and conditions][pay-and-conditions] on `www.gov.uk`
+
+The GOV.UK Content API does not provide access to content from websites on other
+subdomains of `gov.uk`, such as `blog.gov.uk`. The following are examples of pages
+that you **cannot** access using the API:
+
+- [Transforming towns and cities for people and nature][people-and-nature] on `blog.gov.uk`
+- [Using GOV.UK Pay][using-govuk-pay] on `payments.service.gov.uk`
+
+You also **cannot** use this API to search GOV.UK content, or use any filters
+such as date, type, or page relationship. You can only retrieve content by path,
+as described in [Get started][get-started].
+
+If you want to search or filter for GOV.UK content before retrieving it, use the
+[<%= data.api_names.search %>][search-api].
+
+### Types of content available from this API
+
+Some fields in the API response from the GOV.UK Content API contain HTML. This
+HTML may reference images, attachments or other files, but you cannot use the API
+to return those files directly. Instead you must retrieve, for example, a referenced
+image file directly from its source by other means.
+
+In addition, you can only access content from static pages on the GOV.UK website
+using this API. Content from dynamic pages (for example, from a search, or using
+data that changes over time) is not available from this API.
+
+Some types of content are still being migrated to the GOV.UK Content API. In such
+cases, you may encounter a placeholder page which holds no content, or a redirect
+to a catch-all destination for unmigrated content. You can find more information
+in the [API reference][api-reference].
+
+You cannot access historic content using this API. If you want to access historic
+content, you can get this from the [UK Government Web Archive][national-archives].
 
 ## Who can use this API
 
-Anyone can use this API for any purpose. There is no need for onboarding or
-signing any agreements. Please note that this API is currently in beta.
+The GOV.UK Content API is public, and anyone can use it. You do not need to seek
+permission or sign any agreements to use this API.
 
-## Beta software
-
-GOV.UK Content API is currently beta software and may be subject to changes
-and improvements as we learn from usage.
-
-This means that you may use this software and build applications that utilise
-it. However as we learn from feedback we may make changes to the software.
-
-## Quick start
-
-You can use the GOV.UK Content API to look up the data that is used to
-render content on GOV.UK.
-
-To get started:
-
- 1. Pick a page on GOV.UK, for example: [https://www.gov.uk/take-pet-abroad](https://www.gov.uk/take-pet-abroad).
- 2. Make a note of the path, for example: `/take-pet-abroad`.
- 3. Using a tool such as [curl](https://curl.haxx.se/),
-    [Postman](https://www.getpostman.com/) or your web browser, make a GET
-    request to [`https://www.gov.uk/api/content/take-pet-abroad`](https://www.gov.uk/api/content/take-pet-abroad).
- 4. You’ll receive a JSON response and the fields for this are
-    explained in the [reference documentation](reference.html).
-
-For example, using the curl command line utility tool:
-
-```shell
-curl https://www.gov.uk/api/content/take-pet-abroad
-```
-
-Or, you can [use the govuk-browser-extension](https://github.com/alphagov/govuk-browser-extension).
-Note that this is intended for internal use.
-
-## Authentication
-
-Usage of GOV.UK Content API does not require authentication.
-
-## Security and compliance
-
-### Reporting vulnerabilities
-
-If you believe there is a security issue with GOV.UK Content API, [read our security
-policy](https://github.com/alphagov/.github/blob/master/SECURITY.md)
-and [contact us immediately](https://github.com/alphagov/.github/blob/master/SECURITY.md#reporting-a-vulnerability).
-
-Please don’t disclose the suspected breach publicly until it has been fixed.
-
-### HTTPS
-
-GOV.UK Content API follows government HTTPS security guidelines. The
-Hypertext Transfer Protocol Secure (HTTPS), which involves the Transport Layer
-Security (TLS) protocol, is used by the platform to provide secure connections.
-
-### Security patches
-
-We treat security vulnerabilities in the platform and library code in the GOV.UK
-Content API as our highest priority. The codebase will be updated as soon as
-possible when vulnerabilities are discovered or reported.
-
-We frequently upgrade the framework and library code in GOV.UK Content API
-to the latest versions for security and feature enhancements.
-
-## Rate limiting
-
-There is a maximum limit of 10 requests per second per client. If you exceed
-this your request won't be processed until the limit is no longer exceeded
-and you may see timeout errors.
-
-We think this should be sufficient for all users of GOV.UK Content API but
-if you believe you need the limit increasing you can [contact support](#support).
-
-## Support
-
-GOV.UK Content API is currently in a [beta](https://www.gov.uk/help/beta)
-phase and may be subject to changes and improvements.
-
-If you experience any issues or have questions regarding GOV.UK Content API
-please:
-
-- **If you are a government department:** [Raise a ticket with GOV.UK Support][]
-- **Otherwise:** [Contact GOV.UK][] with your query
-
-[National Archives]: http://webarchive.nationalarchives.gov.uk/*/https://www.gov.uk/
-[HTTP]: https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol
-[JSON]: https://en.wikipedia.org/wiki/JSON
-[Raise a ticket with GOV.UK Support]: https://support.publishing.service.gov.uk
-[Contact GOV.UK]: https://www.gov.uk/contact/govuk
+[api-reference]: /reference.html
+[support]: /support.html
+[get-started]: /get-started.html
+[national-archives]: http://webarchive.nationalarchives.gov.uk/*/https://www.gov.uk/
+[holiday-entitlement-rights]: https://www.gov.uk/holiday-entitlement-rights
+[self-assessment-tax-returns]: https://www.gov.uk/self-assessment-tax-returns/registering
+[pay-and-conditions]: https://www.gov.uk/become-apprentice/pay-and-conditions
+[people-and-nature]: https://naturalengland.blog.gov.uk/2026/10/23/transforming-towns-and-cities-for-people-and-nature/
+[using-govuk-pay]: https://payments.service.gov.uk/using-govuk-pay/
+[search-api]: https://docs.publishing.service.gov.uk/repos/search-api.html
