@@ -18,4 +18,4 @@ and you may see timeout errors.
 We think this should be sufficient for all users of <%= data.api_names.content %>
 but if you believe you need the limit increasing you can [contact support][support].
 
-[support]: /support.html
+[support]: ./support.html
