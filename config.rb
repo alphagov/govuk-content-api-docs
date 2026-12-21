@@ -9,7 +9,6 @@ if ENV["PREVIEW"] == "true"
   config[:tech_docs][:prevent_indexing] = true
   config[:tech_docs][:service_link] = ENV.fetch("PREVIEW_URL")
   config[:tech_docs][:service_name] = "[DRAFT] #{config[:tech_docs][:service_name]}"
+  activate :relative_assets
+  set :relative_links, true
 end
-
-activate :relative_assets
-set :relative_links, true
