@@ -1,0 +1,56 @@
+---
+title: GOV.UK Search API
+description: Understand what the GOV.UK Search API is and what you can do with it.
+type: concept
+audience: product-owner
+product: search-api
+weight: 110
+---
+
+# <%= current_page.data.title %>
+
+<%= partial "partials/search_api_def" %>
+
+You can search and filter GOV.UK content and metadata using the search box on the
+[GOV.UK home page][home-page] and elsewhere on GOV.UK, but the API lets you integrate
+this functionality into your own services, tools and products.
+
+## What you can do with this API
+
+You can use the <%= data.api_names.search %> to find publicly available GOV.UK
+content to use in your services, tools, and products. When you send a search query
+to the <%= data.api_names.search %>, the API returns your search results from the
+GOV.UK website as JSON.
+
+As part of running a search with the API, you can:
+
+- look for content which matches user keywords
+- sort, count and select the results to return
+- specify which fields will be returned in the API response
+- apply filters or exclusions
+- group your search results
+
+You could then use these search results to retrieve the GOV.UK content you need,
+for example using the <%= data.api_names.content %>.
+
+Our [API reference][api-reference] describes the API endpoints, query parameters
+to use, and response format which a developer can expect.
+
+## What you cannot do with this API
+
+<%= partial "partials/access_only_govuk",
+    locals: { api_name: data.api_names.search } %>
+
+You also cannot use the <%= data.api_names.search %> to retrieve the full HTML
+content of a page on the GOV.UK website. If you want to retrieve a piece of
+GOV.UK content in HTML format after you have found it using search, use the
+[<%= data.api_names.content %>][content-api].
+
+## Who can use this API
+
+The <%= data.api_names.search %> is public, and anyone can use it. You do not need
+to seek permission or sign any agreements to use this API.
+
+[home-page]: https://www.gov.uk
+[api-reference]: /reference.html
+[content-api]: https://docs.publishing.service.gov.uk/repos/content-api.html
