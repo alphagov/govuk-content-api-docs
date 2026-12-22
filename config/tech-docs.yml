@@ -10,8 +10,8 @@ service_link: /
 
 # Links to show on right-hand-side of header
 header_links:
-  Get started: /content-api/get-started.html
-  API reference: /content-api/reference.html
+  Get started: /content-api/get-started/index.html
+  API reference: /content-api/reference/index.html
 
 footer_links:
   Accessibility: /accessibility.html
